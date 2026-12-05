@@ -1,0 +1,43 @@
+* { box-sizing: border-box; margin: 0; padding: 0; font-family: Segoe UI, Tahoma, sans-serif; }
+:root { --dark: #4a3222; --mid: #7d5535; --caramel: #a67c52; --cream: #fbf6ee; --sand: #eadcc6; --gold: #e8c987; --text: #3b2a1d; }
+html { min-height: 100%; }
+body { background: linear-gradient(180deg, #f3e9d9, #e3d0b4) fixed; color: var(--text); min-height: 100vh; }
+
+/* perfume bottles on both sides of the page */
+body::before, body::after { content: ""; position: fixed; top: 0; bottom: 0; width: 220px; background-repeat: no-repeat; background-size: cover; opacity: .5; pointer-events: none; z-index: 0; display: none; }
+body::before { left: 0; background-image: url(/images/deco-left.svg); background-position: center; }
+body::after { right: 0; background-image: url(/images/deco-right.svg); background-position: center; }
+@media (min-width: 1150px) { body::before, body::after { display: block; } }
+
+header { position: relative; z-index: 2; background: var(--dark); color: var(--gold); padding: 14px 24px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; }
+.brand-ar { font-size: 34px; font-weight: bold; color: var(--gold); }
+header h1 small { font-size: 13px; color: #fff; opacity: .85; margin-left: 8px; font-weight: normal; }
+nav a { color: #fff; margin-left: 16px; cursor: pointer; }
+nav a:hover { color: var(--gold); }
+main { position: relative; z-index: 1; max-width: 880px; margin: 24px auto; padding: 0 16px; }
+.hidden { display: none !important; }
+h2 { margin-bottom: 12px; color: var(--dark); }
+.section-title { margin: 28px 0 14px; padding-bottom: 6px; border-bottom: 2px solid var(--caramel); font-size: 26px; }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 20px; }
+input, select { padding: 10px; border: 1px solid #cbb393; border-radius: 6px; background: var(--cream); color: var(--text); }
+button { padding: 10px 18px; background: var(--caramel); color: #fff; border: 0; border-radius: 6px; cursor: pointer; }
+button:hover { background: var(--mid); }
+button:disabled { background: #bdae9a; cursor: not-allowed; }
+button.danger { background: #9c4a3a; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 18px; }
+.card { background: var(--cream); border-radius: 12px; padding: 14px; box-shadow: 0 3px 10px rgba(74,50,34,.15); display: flex; flex-direction: column; gap: 6px; }
+.card { position: relative; }
+.card img { width: 100%; aspect-ratio: 3 / 4; object-fit: contain; border-radius: 8px; background: var(--sand); }
+.card .bottle { font-size: 52px; text-align: center; }
+.card .price { color: var(--mid); font-weight: bold; font-size: 18px; }
+.tag { display: inline-block; font-size: 12px; background: var(--sand); padding: 2px 8px; border-radius: 10px; margin-right: 4px; }
+.box { background: var(--cream); padding: 18px; border-radius: 12px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 3px 10px rgba(74,50,34,.15); }
+.two { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.row { background: var(--cream); padding: 12px; border-radius: 8px; margin-bottom: 8px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; box-shadow: 0 2px 6px rgba(74,50,34,.1); }
+#checkoutBox { display: flex; flex-direction: column; gap: 10px; max-width: 420px; margin-top: 16px; }
+#toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--dark); color: #fff; padding: 12px 22px; border-radius: 8px; opacity: 0; transition: opacity .3s; pointer-events: none; z-index: 5; }
+#toast.show { opacity: 1; }
+.season-title { margin: 18px 0 10px; font-size: 18px; color: var(--mid); }
+.best { font-size: 13px; color: var(--dark); background: var(--sand); padding: 5px 9px; border-radius: 6px; font-weight: 600; }
+.badge { position: absolute; top: 22px; left: 22px; z-index: 2; background: var(--dark); color: var(--gold); font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 12px; }
+.hint { margin-bottom: 12px; color: var(--mid); }

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>أثَــر | Smart Online Perfume Store</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1><span class="brand-ar">أثَــر</span> <small>Smart Perfume Store</small></h1>
+    <nav>
+      <a onclick="show('shop')">Shop</a>
+      <a onclick="show('quiz')">Find My Perfume</a>
+      <a onclick="show('cart')">Cart (<span id="cartCount">0</span>)</a>
+      <a id="navOrders" onclick="show('orders')" class="hidden">My Orders</a>
+      <a id="navAdmin" onclick="show('admin')" class="hidden">Admin</a>
+      <a id="navLogin" onclick="show('auth')">Login</a>
+      <a id="navLogout" onclick="logout()" class="hidden">Logout</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="page-shop" class="page">
+      <div class="filters">
+        <input id="search" placeholder="Search any perfume name or brand...">
+        <select id="fGender"><option value="">All genders</option><option>men</option><option>women</option><option>kids</option></select>
+        <select id="fFamily"><option value="">All families</option><option>floral</option><option>woody</option><option>fresh</option><option>oriental</option><option>citrus</option><option>musk</option><option>fruity</option></select>
+        <select id="fSeason"><option value="">All seasons</option><option>summer</option><option>winter</option></select>
+        <button onclick="loadProducts()">Search</button>
+      </div>
+      <div id="productList"></div>
+    </section>
+
+    <section id="page-quiz" class="page hidden">
+      <h2>Smart Perfume Finder</h2>
+      <p>Answer 3 questions. We show every perfume, best matches first, and tell you what each one is best for.</p>
+      <div class="filters">
+        <select id="qGender"><option value="women">Women</option><option value="men">Men</option><option value="kids">Kids</option></select>
+        <select id="qSeason"><option value="summer">Summer</option><option value="winter">Winter</option></select>
+        <select id="qOccasion">
+          <option value="daily">Everyday wear</option>
+          <option value="work">Work / office</option>
+          <option value="outing">Going out</option>
+          <option value="party">Party / events</option>
+          <option value="romantic">Date night</option>
+        </select>
+        <button onclick="recommend()">Recommend</button>
+      </div>
+      <div id="quizResult"></div>
+    </section>
+
+    <section id="page-cart" class="page hidden">
+      <h2>Your Cart</h2>
+      <div id="cartItems"></div>
+      <div id="checkoutBox" class="hidden">
+        <h3>Total: <span id="cartTotal">0</span> EGP</h3>
+        <input id="address" placeholder="Delivery address">
+        <button onclick="checkout()">Place Order</button>
+      </div>
+    </section>
+
+    <section id="page-orders" class="page hidden">
+      <h2>My Orders</h2>
+      <div id="orderList"></div>
+    </section>
+
+    <section id="page-auth" class="page hidden">
+      <div class="two">
+        <div class="box">
+          <h2>Login</h2>
+          <input id="lEmail" placeholder="Email">
+          <input id="lPass" type="password" placeholder="Password">
+          <button onclick="login()">Login</button>
+        </div>
+        <div class="box">
+          <h2>Register</h2>
+          <input id="rName" placeholder="Full name">
+          <input id="rEmail" placeholder="Email">
+          <input id="rPass" type="password" placeholder="Password (6+ chars)">
+          <button onclick="register()">Create account</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="page-admin" class="page hidden">
+      <h2>Admin: Add Product</h2>
+      <div class="box">
+        <input id="aName" placeholder="Name">
+        <input id="aBrand" placeholder="Brand">
+        <input id="aPrice" type="number" placeholder="Price">
+        <input id="aStock" type="number" placeholder="Stock">
+        <select id="aGender"><option>men</option><option>women</option><option>kids</option><option>unisex</option></select>
+        <select id="aFamily"><option>floral</option><option>woody</option><option>fresh</option><option>oriental</option><option>citrus</option><option>musk</option><option>fruity</option></select>
+        <select id="aSeason"><option>summer</option><option>winter</option><option>all</option></select>
+        <select id="aOccasion"><option value="daily">Everyday wear</option><option value="work">Work / office</option><option value="outing">Going out</option><option value="party">Party / events</option><option value="romantic">Date night</option></select>
+        <input id="aDesc" placeholder="Description">
+        <button onclick="addProduct()">Add</button>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>

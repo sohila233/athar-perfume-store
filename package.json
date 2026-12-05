@@ -1,0 +1,9 @@
+{
+  "name": "smart-perfume-store",
+  "version": "1.0.0",
+  "main": "Server.js",
+  "scripts": { "start": "node Server.js" },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}
