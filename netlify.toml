@@ -1,0 +1,4 @@
+[build]
+  # Plain HTML/CSS/JS frontend — no bundler or compile step is needed.
+  command = ""
+  publish = "public"
